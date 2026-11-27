@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyMart POS | Products</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="Dashboard.html">
+
+            <span class="brand-icon">D</span>
+
+            <span>
+                Daily<span class="brand-orange">Mart</span>
+                <small>SUPERMARKET POS</small>
+            </span>
+
+        </a>
+
+        <div class="menu-label">MENU</div>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="Dashboard.html">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a class="nav-link active" href="Product Management.html">
+                <span class="nav-icon">▣</span>
+                Products
+            </a>
+
+            <a class="nav-link" href="customers.html">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a class="nav-link" href="pos.html">
+                <span class="nav-icon">▤</span>
+                POS / New Sale
+            </a>
+
+            <a class="nav-link" href="orders.html">
+                <span class="nav-icon">▧</span>
+                Orders
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+
+                <div class="help-symbol">?</div>
+
+                <strong>Need help?</strong>
+
+                <p>Manage your store with ease.</p>
+
+            </div>
+
+            <div class="sidebar-footer">
+                DailyMart POS <span>•</span> Version 1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="eyebrow">SUPERMARKET MANAGEMENT</p>
+                <h1>Product Management</h1>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+                    <span class="date-icon">▣</span>
+                    <span id="currentDate">Today</span>
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE TITLE -->
+        <section class="welcome-row">
+
+            <div>
+                <h2>Manage Your Products</h2>
+
+                <p>
+                    Add, update, view and manage your supermarket inventory.
+                </p>
+            </div>
+
+            <button class="primary-button" onclick="openProductModal()">
+                <span>＋</span> Add Product
+            </button>
+
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon orange-icon">▣</span>
+                    <span class="stat-caption">INVENTORY</span>
+                </div>
+
+                <p class="stat-label">Total Products</p>
+
+                <h3 id="totalProducts">0</h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon dark-icon">▤</span>
+                    <span class="stat-caption">CATEGORIES</span>
+                </div>
+
+                <p class="stat-label">Total Categories</p>
+
+                <h3 id="totalCategories">0</h3>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon pale-icon">!</span>
+                    <span class="stat-caption">STOCK ALERT</span>
+                </div>
+
+                <p class="stat-label">Low Stock Products</p>
+
+                <h3 id="lowStockProducts">0</h3>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT TABLE SECTION -->
+        <section class="product-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                    <h2>All Products</h2>
+                </div>
+
+                <span class="product-count" id="productCount">
+                    0 Products
+                </span>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="toolbar">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by product name or ID..."
+                    >
+
+                </div>
+
+
+                <select id="categoryFilter">
+
+                    <option value="">All Categories</option>
+
+                    <option value="Grocery">Grocery</option>
+
+                    <option value="Dairy">Dairy</option>
+
+                    <option value="Beverages">Beverages</option>
+
+                    <option value="Bakery">Bakery</option>
+
+                    <option value="Snacks">Snacks</option>
+
+                    <option value="Household">Household</option>
+
+                    <option value="Personal Care">Personal Care</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PRODUCT TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>PRODUCT ID</th>
+
+                            <th>PRODUCT NAME</th>
+
+                            <th>CATEGORY</th>
+
+                            <th>PRICE</th>
+
+                            <th>STOCK</th>
+
+                            <th>STATUS</th>
+
+                            <th>ACTIONS</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="productTableBody">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                No products available. Add your first product.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+
+            © <span id="currentYear"></span> DailyMart POS. All rights reserved.
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / UPDATE PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">INVENTORY MANAGEMENT</p>
+                <h2 id="modalTitle">Add New Product</h2>
+            </div>
+
+            <button class="close-button" onclick="closeProductModal()">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="productForm">
+
+            <input type="hidden" id="editIndex">
+
+
+            <div class="form-group">
+
+                <label for="productId">Product ID</label>
+
+                <input
+                    type="text"
+                    id="productId"
+                    placeholder="Example: P001"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="productName">Product Name</label>
+
+                <input
+                    type="text"
+                    id="productName"
+                    placeholder="Enter product name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="productCategory">Category</label>
+
+                    <select id="productCategory" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Grocery">Grocery</option>
+
+                        <option value="Dairy">Dairy</option>
+
+                        <option value="Beverages">Beverages</option>
+
+                        <option value="Bakery">Bakery</option>
+
+                        <option value="Snacks">Snacks</option>
+
+                        <option value="Household">Household</option>
+
+                        <option value="Personal Care">Personal Care</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="productPrice">Price (Rs.)</label>
+
+                    <input
+                        type="number"
+                        id="productPrice"
+                        placeholder="0.00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="productStock">Stock Quantity</label>
+
+                <input
+                    type="number"
+                    id="productStock"
+                    placeholder="Enter available quantity"
+                    min="0"
+                    step="1"
+                    required
+                >
+
+            </div>
+
+
+            <div class="modal-buttons">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    onclick="closeProductModal()"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-button" id="saveButton">
+                    Save Product
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- MESSAGE BOX -->
+<div class="message-container" id="messageContainer"></div>
+
+
+<script src="apps.js"></script>
+
+</body>
+</html>
