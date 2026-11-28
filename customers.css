@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f5f6f8;
+    color: #222;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #171717;
+    color: white;
+    position: fixed;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    font-size: 27px;
+    margin-bottom: 45px;
+}
+
+.sidebar h2 span {
+    color: #ff8c24;
+}
+
+.sidebar-title {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #ccc;
+    padding: 13px 15px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #ff8c24;
+    color: white;
+}
+
+.sidebar-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+}
+
+.sidebar-bottom p {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.sidebar-bottom small {
+    color: #999;
+    font-size: 11px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 250px;
+    padding: 30px 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.topbar p {
+    color: #777;
+    font-size: 14px;
+}
+
+.admin-badge {
+    background: #fff0e2;
+    color: #ed7910;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+/* SUMMARY CARD */
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 300px;
+    margin-bottom: 30px;
+    border: 1px solid #eee;
+}
+
+.summary-card p {
+    color: #777;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+.summary-icon {
+    background: #fff0e2;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+/* CUSTOMER SECTION */
+
+.customer-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.section-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+.add-btn,
+.save-btn {
+    background: #ff8c24;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.add-btn:hover,
+.save-btn:hover {
+    background: #e87810;
+}
+
+/* SEARCH */
+
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    border-color: #ff8c24;
+}
+
+/* TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #f7f7f7;
+}
+
+th {
+    text-align: left;
+    padding: 15px;
+    color: #555;
+    font-size: 13px;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.edit-btn,
+.delete-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-weight: 600;
+}
+
+.edit-btn {
+    background: #fff0e2;
+    color: #e87810;
+}
+
+.delete-btn {
+    background: #ffe8e8;
+    color: #e53935;
+}
+
+.empty-message {
+    text-align: center;
+    color: #888;
+    padding: 25px;
+    display: none;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #777;
+}
+
+form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    outline: none;
+    font-size: 14px;
+}
+
+form input:focus,
+form textarea:focus {
+    border-color: #ff8c24;
+}
+
+form textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.cancel-btn {
+    background: #eee;
+    color: #333;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 190px;
+        padding: 25px 12px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        padding: 20px 15px;
+    }
+
+    .sidebar h2 {
+        font-size: 22px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .sidebar {
+        width: 65px;
+        padding: 20px 5px;
+        overflow: hidden;
+    }
+
+    .sidebar h2 {
+        font-size: 0;
+    }
+
+    .sidebar h2 span {
+        font-size: 16px;
+    }
+
+    .sidebar-title,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+        padding: 15px 3px;
+    }
+
+    .sidebar a::first-letter {
+        font-size: 16px;
+    }
+
+    .main-content {
+        margin-left: 65px;
+        padding: 15px 10px;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .admin-badge {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .customer-section {
+        padding: 15px;
+    }
+}
