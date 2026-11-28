@@ -12,46 +12,46 @@
 
 <body>
 
-   <!-- SIDEBAR -->
-<aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-    <div class="brand">
-        <div class="brand-icon">D</div>
-        <h2>Daily<span>Mart</span></h2>
-    </div>
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <h2>Daily<span>Mart</span></h2>
+        </div>
 
-    <p class="menu-label"> MENU</p>
+        <p class="menu-label"> MENU</p>
 
-    <nav class="side-nav">
+        <nav class="side-nav">
 
-        <a href="index.html" class="nav-link">
-            <span class="nav-icon">▦</span>
-            <span>Dashboard</span>
-        </a>
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
 
-        <a href="Product Management.html" class="nav-link">
-            <span class="nav-icon">▣</span>
-            <span>Products</span>
-        </a>
+            <a href="Product Management.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
 
-        <a href="customers.html" class="nav-link active">
-            <span class="nav-icon">♙</span>
-            <span>Customers</span>
-        </a>
+            <a href="customers.html" class="nav-link active">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
 
-        <a href="pos.html" class="nav-link">
-            <span class="nav-icon">▤</span>
-            <span>New Sale / POS</span>
-        </a>
+            <a href="pos.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>New Sale / POS</span>
+            </a>
 
-        <a href="orders.html" class="nav-link">
-            <span class="nav-icon">▧</span>
-            <span>Orders</span>
-        </a>
+            <a href="orders.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Orders</span>
+            </a>
 
-    </nav>
+        </nav>
 
-</aside>
+    </aside>
 
     <main class="main-content">
 
@@ -152,15 +152,26 @@
         </div>
     </div>
 
-    <!-- SUCCESS NOTIFICATION -->
-    <div id="successToast" class="success-toast">
-        <div class="toast-icon">✓</div>
-        <div>
-            <h3 id="toastTitle">Success!</h3>
-            <p id="toastMessage">Customer Added Successfully!</p>
+    <!-- SUCCESS POPUP -->
+    <div class="success-overlay" id="successOverlay">
+
+        <div class="success-popup">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h2 id="successTitle">Success!</h2>
+
+            <p id="successMessage">Customer Added Successfully!</p>
+
+            <button onclick="closeSuccessPopup()">OK</button>
+
         </div>
+
     </div>
 
+    <script src="js/customers.js"></script>
     <script src="customers.js"></script>
 
 </body>

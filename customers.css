@@ -471,44 +471,66 @@ form textarea {
     }
 }
 
-/* SUCCESS NOTIFICATION */
+/* SUCCESS POPUP */
 
-.success-toast {
-    position: fixed;
-    top: 25px;
-    right: 25px;
-    background: white;
-    padding: 18px 25px;
-    border-radius: 10px;
+.success-overlay {
     display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
     align-items: center;
-    gap: 15px;
-    min-width: 300px;
-    border-left: 5px solid #22a06b;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
-    z-index: 2000;
+    z-index: 3000;
+    padding: 15px;
 }
 
-.toast-icon {
-    width: 40px;
-    height: 40px;
-    background: #e3f8ed;
-    color: #22a06b;
+.success-popup {
+    background: white;
+    width: 100%;
+    max-width: 350px;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    background: #e5f8ed;
+    color: #eb8f17;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 23px;
+    font-size: 38px;
     font-weight: bold;
+    margin: 0 auto 20px;
 }
 
-.success-toast h3 {
-    font-size: 15px;
+.success-popup h2 {
+    font-size: 23px;
     color: #222;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 }
 
-.success-toast p {
-    font-size: 13px;
+.success-popup p {
+    font-size: 14px;
     color: #777;
+    margin-bottom: 25px;
+}
+
+.success-popup button {
+    background: #ff8c24;
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.success-popup button:hover {
+    background: #e87810;
 }

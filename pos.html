@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailyMart POS | New Sale</title>
+
+    <link rel="stylesheet" href="pos.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">D</div>
+            <h2>Daily<span>Mart</span></h2>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="side-nav">
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="Product Management.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Products</span>
+            </a>
+
+            <a href="customers.html" class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>Customers</span>
+            </a>
+
+            <a href="pos.html" class="nav-link active">
+                <span class="nav-icon">▤</span>
+                <span>New Sale / POS</span>
+            </a>
+
+            <a href="orders.html" class="nav-link">
+                <span class="nav-icon">▧</span>
+                <span>Orders</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Point of Sale</h1>
+                <p>Create a new supermarket sale</p>
+            </div>
+
+            <div class="admin-badge">Admin</div>
+
+        </header>
+
+
+        <div class="pos-container">
+
+
+            <!-- LEFT SIDE PRODUCTS -->
+
+            <section class="products-section">
+
+                <div class="products-heading">
+
+                    <div>
+                        <h2>Supermarket Products</h2>
+                        <p>Select products to add to your cart</p>
+                    </div>
+
+                    <span id="productCount">0 Products</span>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-container">
+
+                    <input type="text"
+                        id="searchProduct"
+                        placeholder="Search products...">
+
+                </div>
+
+
+                <!-- CATEGORY BUTTONS -->
+
+                <div class="category-container">
+
+                    <button class="category-btn active" data-category="All">
+                        All
+                    </button>
+
+                    <button class="category-btn" data-category="Grocery">
+                        Grocery
+                    </button>
+
+                    <button class="category-btn" data-category="Dairy">
+                        Dairy
+                    </button>
+
+                    <button class="category-btn" data-category="Beverages">
+                        Beverages
+                    </button>
+
+                    <button class="category-btn" data-category="Bakery">
+                        Bakery
+                    </button>
+
+                    <button class="category-btn" data-category="Snacks">
+                        Snacks
+                    </button>
+
+                    <button class="category-btn" data-category="Household">
+                        Household
+                    </button>
+
+                    <button class="category-btn" data-category="Personal Care">
+                        Personal Care
+                    </button>
+
+                </div>
+
+
+                <!-- PRODUCT CARDS -->
+
+                <div class="product-grid" id="productGrid">
+
+                    <!-- Products generated using JavaScript -->
+
+                </div>
+
+
+                <div class="empty-products" id="emptyProducts">
+
+                    <div>📦</div>
+
+                    <h3>No Products Found</h3>
+
+                    <p>Add products through Product Management.</p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RIGHT SIDE CART -->
+
+            <section class="cart-section">
+
+                <div class="cart-header">
+
+                    <div>
+                        <h2>Current Sale</h2>
+                        <p>Shopping Cart</p>
+                    </div>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </div>
+
+
+                <!-- CUSTOMER SELECT -->
+
+                <div class="customer-select">
+
+                    <label>Select Customer</label>
+
+                    <select id="customerSelect">
+
+                        <option value="">Walk-in Customer</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CART ITEMS -->
+
+                <div class="cart-items" id="cartItems">
+
+                    <div class="empty-cart">
+
+                        <div>🛒</div>
+
+                        <h3>Your cart is empty</h3>
+
+                        <p>Add products to start a sale.</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BILL SUMMARY -->
+
+                <div class="bill-summary">
+
+                    <div class="bill-row">
+
+                        <span>Subtotal</span>
+
+                        <strong id="subtotal">Rs. 0.00</strong>
+
+                    </div>
+
+
+                    <div class="bill-row">
+
+                        <span>Tax (0%)</span>
+
+                        <strong id="taxAmount">Rs. 0.00</strong>
+
+                    </div>
+
+
+                    <div class="bill-row total-row">
+
+                        <span>Total Amount</span>
+
+                        <strong id="totalAmount">Rs. 0.00</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHECKOUT -->
+
+                <button class="checkout-btn" id="checkoutBtn">
+
+                    Complete Sale →
+
+                </button>
+
+
+                <button class="clear-btn" id="clearCartBtn">
+
+                    Clear Cart
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- SUCCESS POPUP -->
+
+    <div class="success-overlay" id="successOverlay">
+
+        <div class="success-popup">
+
+            <div class="success-icon">✓</div>
+
+            <h2 id="successTitle">Sale Completed!</h2>
+
+            <p id="successMessage">Your order has been saved successfully.</p>
+
+            <button onclick="closeSuccessPopup()">OK</button>
+
+        </div>
+
+    </div>
+
+
+    <script src="pos.js"></script>
+
+</body>
+
+</html>

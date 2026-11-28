@@ -1,3 +1,20 @@
+// SHOW SUCCESS POPUP
+
+function showSuccessPopup(title, message) {
+
+    document.getElementById("successTitle").textContent = title;
+    document.getElementById("successMessage").textContent = message;
+
+    document.getElementById("successOverlay").style.display = "flex";
+}
+
+// CLOSE SUCCESS POPUP
+
+function closeSuccessPopup() {
+    document.getElementById("successOverlay").style.display = "none";
+}
+
+
 function generateCustomerID() {
 
     let lastID = Number(localStorage.getItem("lastCustomerID")) || 0;
@@ -134,7 +151,7 @@ customerForm.addEventListener("submit", function(event) {
         return;
     }
 
-    const customerData = {
+const customerData = {
     id: index === "" ? generateCustomerID() : customers[index].id,
     name: name,
     contact: contact,
@@ -146,18 +163,22 @@ if (index === "") {
 
     customers.push(customerData);
 
-    showToast("Success!", "Customer Added Successfully!");
+    saveCustomers();
+    displayCustomers();
+    closeCustomerForm();
+
+    showSuccessPopup("Success!", "Customer Added Successfully!");
 
 } else {
 
     customers[index] = customerData;
 
-    showToast("Success!", "Customer Updated Successfully!");
-}
-
     saveCustomers();
     displayCustomers();
     closeCustomerForm();
+
+    showSuccessPopup("Updated!", "Customer Updated Successfully!");
+}
 
 });
 
@@ -192,7 +213,7 @@ function deleteCustomer(index) {
         saveCustomers();
         displayCustomers();
 
-        showToast("Deleted!", "Customer Deleted Successfully!");
+       showSuccessPopup("Deleted!", "Customer Deleted Successfully!");
     }
 }
 
