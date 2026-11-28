@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,125 +9,160 @@
     <link rel="stylesheet" href="customers.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-<div class="sidebar">
-    <h2>Daily<span>Mart</span></h2>
-    <p class="sidebar-title">MAIN MENU</p>
+   <!-- SIDEBAR -->
+<aside class="sidebar">
 
-    <a href="index.html">Dashboard</a>
-    <a href="Product Management.html">Products</a>
-    <a href="customers.html" class="active">Customers</a>
-    <a href="pos.html">New Sale / POS</a>
-    <a href="orders.html">Orders</a>
-
-    <div class="sidebar-bottom">
-        <p>DailyMart POS</p>
-        <small>Supermarket Management System</small>
+    <div class="brand">
+        <div class="brand-icon">D</div>
+        <h2>Daily<span>Mart</span></h2>
     </div>
-</div>
 
-<main class="main-content">
+    <p class="menu-label"> MENU</p>
 
-    <header class="topbar">
-        <div>
-            <h1>Customer Management</h1>
-            <p>Manage your supermarket customers</p>
-        </div>
-        <div class="admin-badge">Admin</div>
-    </header>
+    <nav class="side-nav">
 
-    <section class="summary-card">
-        <div>
-            <p>Total Customers</p>
-            <h2 id="totalCustomers">0</h2>
-        </div>
-        <div class="summary-icon">👥</div>
-    </section>
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
 
-    <section class="customer-section">
+        <a href="Product Management.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Products</span>
+        </a>
 
-        <div class="section-header">
+        <a href="customers.html" class="nav-link active">
+            <span class="nav-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <a href="pos.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>New Sale / POS</span>
+        </a>
+
+        <a href="orders.html" class="nav-link">
+            <span class="nav-icon">▧</span>
+            <span>Orders</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
             <div>
-                <h2>Customers List</h2>
-                <p>View, add, update and manage customers</p>
+                <h1>Customer Management</h1>
+                <p>Manage your supermarket customers</p>
+            </div>
+            <div class="admin-badge">Admin</div>
+        </header>
+
+        <section class="summary-card">
+            <div>
+                <p>Total Customers</p>
+                <h2 id="totalCustomers">0</h2>
+            </div>
+            <div class="summary-icon">👥</div>
+        </section>
+
+        <section class="customer-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Customers List</h2>
+                    <p>View, add, update and manage customers</p>
+                </div>
+
+                <button class="add-btn" onclick="openCustomerForm()">
+                    + Add Customer
+                </button>
             </div>
 
-            <button class="add-btn" onclick="openCustomerForm()">
-                + Add Customer
-            </button>
-        </div>
-
-        <div class="search-box">
-            <input type="text" id="searchInput"
-                   placeholder="Search by name, ID or contact number..."
-                   oninput="displayCustomers()">
-        </div>
-
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Customer ID</th>
-                        <th>Name</th>
-                        <th>Contact</th>
-                        <th>Email</th>
-                        <th>Address</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="customerTable">
-                    <!-- Customer records appear here -->
-                </tbody>
-            </table>
-        </div>
-
-        <p id="emptyMessage" class="empty-message">
-            No customers found.
-        </p>
-
-    </section>
-
-</main>
-
-<!-- CUSTOMER FORM MODAL -->
-<div class="modal" id="customerModal">
-
-    <div class="modal-content">
-
-        <div class="modal-header">
-            <h2 id="formTitle">Add New Customer</h2>
-            <button class="close-btn" onclick="closeCustomerForm()">×</button>
-        </div>
-
-        <form id="customerForm">
-
-            <input type="hidden" id="customerIndex">
-
-            <label>Customer Name</label>
-            <input type="text" id="customerName" placeholder="Enter customer name" required>
-
-            <label>Contact Number</label>
-            <input type="tel" id="customerContact" placeholder="Enter contact number" required>
-
-            <label>Email Address</label>
-            <input type="email" id="customerEmail" placeholder="Enter email address">
-
-            <label>Address</label>
-            <textarea id="customerAddress" placeholder="Enter customer address" required></textarea>
-
-            <div class="form-buttons">
-                <button type="button" class="cancel-btn" onclick="closeCustomerForm()">Cancel</button>
-                <button type="submit" class="save-btn" id="saveButton">Add Customer</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by name, ID or contact number..."
+                    oninput="displayCustomers()">
             </div>
 
-        </form>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
 
+                    <tbody id="customerTable">
+                        <!-- Customer records appear here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message">
+                No customers found.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- CUSTOMER FORM MODAL -->
+    <div class="modal" id="customerModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="formTitle">Add New Customer</h2>
+                <button class="close-btn" onclick="closeCustomerForm()">×</button>
+            </div>
+
+            <form id="customerForm">
+
+                <input type="hidden" id="customerIndex">
+
+                <label>Customer Name</label>
+                <input type="text" id="customerName" placeholder="Enter customer name" required>
+
+                <label>Contact Number</label>
+                <input type="tel" id="customerContact" placeholder="Enter contact number" required>
+
+                <label>Email Address</label>
+                <input type="email" id="customerEmail" placeholder="Enter email address">
+
+                <label>Address</label>
+                <textarea id="customerAddress" placeholder="Enter customer address" required></textarea>
+
+                <div class="form-buttons">
+                    <button type="button" class="cancel-btn" onclick="closeCustomerForm()">Cancel</button>
+                    <button type="submit" class="save-btn" id="saveButton">Add Customer</button>
+                </div>
+
+            </form>
+
+        </div>
     </div>
-</div>
 
-<script src="customers.js"></script>
+    <!-- SUCCESS NOTIFICATION -->
+    <div id="successToast" class="success-toast">
+        <div class="toast-icon">✓</div>
+        <div>
+            <h3 id="toastTitle">Success!</h3>
+            <p id="toastMessage">Customer Added Successfully!</p>
+        </div>
+    </div>
+
+    <script src="customers.js"></script>
 
 </body>
+
 </html>

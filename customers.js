@@ -1,3 +1,39 @@
+function generateCustomerID() {
+
+    let lastID = Number(localStorage.getItem("lastCustomerID")) || 0;
+
+    customers.forEach(customer => {
+
+        const match = String(customer.id).match(/^C(\d+)$/);
+
+        if (match) {
+            lastID = Math.max(lastID, Number(match[1]));
+        }
+
+    });
+
+    lastID++;
+
+    localStorage.setItem("lastCustomerID", lastID);
+
+    return "C" + String(lastID).padStart(3, "0");
+}
+
+function showToast(title, message) {
+
+    const toast = document.getElementById("successToast");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastMessage = document.getElementById("toastMessage");
+
+    toastTitle.textContent = title;
+    toastMessage.textContent = message;
+
+    toast.style.display = "flex";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 3000);
+}
 let customers = JSON.parse(localStorage.getItem("customers")) || [];
 
 const customerForm = document.getElementById("customerForm");
@@ -99,25 +135,25 @@ customerForm.addEventListener("submit", function(event) {
     }
 
     const customerData = {
-        id: index === "" ? "CUS" + Date.now() : customers[index].id,
-        name: name,
-        contact: contact,
-        email: email,
-        address: address
-    };
+    id: index === "" ? generateCustomerID() : customers[index].id,
+    name: name,
+    contact: contact,
+    email: email,
+    address: address
+};
 
-    if (index === "") {
+if (index === "") {
 
-        customers.push(customerData);
+    customers.push(customerData);
 
-        alert("Customer Added Successfully!");
+    showToast("Success!", "Customer Added Successfully!");
 
-    } else {
+} else {
 
-        customers[index] = customerData;
+    customers[index] = customerData;
 
-        alert("Customer Updated Successfully!");
-    }
+    showToast("Success!", "Customer Updated Successfully!");
+}
 
     saveCustomers();
     displayCustomers();
@@ -156,7 +192,7 @@ function deleteCustomer(index) {
         saveCustomers();
         displayCustomers();
 
-        alert("Customer Deleted Successfully!");
+        showToast("Deleted!", "Customer Deleted Successfully!");
     }
 }
 
