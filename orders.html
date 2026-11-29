@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyMart POS | Orders</title>
+
+    <link rel="stylesheet" href="orders.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+   <!-- Sidebar -->
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">D</div>
+
+        <div>
+            <h2>DailyMart</h2>
+            <span>SUPERMARKET POS</span>
+        </div>
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <nav class="side-nav">
+
+        <a href="index.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="Product Management.html" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span>Products</span>
+        </a>
+
+        <a href="customers.html" class="nav-link">
+            <span class="nav-icon">♙</span>
+            <span>Customers</span>
+        </a>
+
+        <a href="pos.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span>POS / New Sale</span>
+        </a>
+
+        <a href="orders.html" class="nav-link active">
+            <span class="nav-icon">▧</span>
+            <span>Orders</span>
+        </a>
+
+    </nav>
+
+
+        <div class="sidebar-bottom">
+            <div class="admin-info">
+                <div class="admin-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <h4>Admin</h4>
+                    <span>Administrator</span>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <div>
+                <h1>Orders</h1>
+                <p>Manage and track all customer orders.</p>
+            </div>
+
+            <div class="header-date">
+                <i class="far fa-calendar-alt"></i>
+                <span id="currentDate"></span>
+            </div>
+        </header>
+
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <div class="summary-icon orange">
+                    <i class="fas fa-receipt"></i>
+                </div>
+                <div>
+                    <p>Total Orders</p>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon green">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div>
+                    <p>Total Revenue</p>
+                    <h2 id="totalRevenue">Rs. 0.00</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon blue">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <p>Completed Orders</p>
+                    <h2 id="completedOrders">0</h2>
+                </div>
+            </div>
+
+            <div class="summary-card">
+                <div class="summary-icon purple">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div>
+                    <p>Today's Orders</p>
+                    <h2 id="todayOrders">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Orders Table -->
+        <section class="orders-section">
+
+            <div class="section-header">
+                <div>
+                    <h2>Order History</h2>
+                    <p>View all your sales transactions.</p>
+                </div>
+            </div>
+
+            <div class="filter-row">
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput"
+                        placeholder="Search order ID or customer...">
+                </div>
+
+                <select id="statusFilter">
+                    <option value="all">All Orders</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ORDER ID</th>
+                            <th>CUSTOMER</th>
+                            <th>DATE</th>
+                            <th>ITEMS</th>
+                            <th>TOTAL AMOUNT</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTableBody">
+                    </tbody>
+
+                </table>
+
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-receipt"></i>
+                    <h3>No Orders Found</h3>
+                    <p>Your orders will appear here after completing a sale.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Order Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+
+        <div class="details-modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Order Details</h2>
+                    <p>Complete order information</p>
+                </div>
+
+                <button class="close-btn" onclick="closeDetailsModal()">
+                    &times;
+                </button>
+            </div>
+
+            <div id="orderDetailsContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Success Popup -->
+    <div class="success-overlay" id="successOverlay">
+
+        <div class="success-popup">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <h2>Success!</h2>
+            <p id="successMessage">Order deleted successfully!</p>
+
+            <button onclick="closeSuccessPopup()">OK</button>
+        </div>
+
+    </div>
+
+
+    <script src="orders.js"></script>
+
+</body>
+</html>
